@@ -2,7 +2,7 @@
 
 Choose which SNES controller your Switch and Switch 2 show: North America, Europe or Japan.
 
-Downloads for Mac and Windows are on the Releases page. Project site: https://gabrielfreitasdesign.com
+Downloads for Mac and Windows are on the Releases page.
 
 Independent app. Not affiliated with Nintendo. The code is released under the MIT license. The controller drawings and app icon are all rights reserved.
 
