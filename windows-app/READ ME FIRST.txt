@@ -1,0 +1,19 @@
+SNSwap for Windows (BETA: not yet tested on Windows)
+
+Changes which icon your console shows for a Switch Online SNES controller.
+It does not repaint the controller.
+
+RISK: this writes to the controller's memory. If the write fails, the controller could stop
+working for good, and there is no known repair.
+Independent app. Not affiliated with Nintendo.
+Open source under the MIT license (see LICENSE-SNSwap.txt). The code is free to use, change and share, with no warranty.
+The controller drawings and app icon are not covered by it (see ARTWORK.txt).
+
+1. Charge the controller and leave it on the charger. Put the console to sleep.
+2. Settings > Bluetooth & devices > Add device. Hold SYNC on the controller.
+3. Close Steam, which can take over game controllers.
+4. Unzip the whole folder, then open SNSwap.exe.
+   The app is not signed, so Windows may warn you: More info > Run anyway.
+5. Pick a region, click "Write to Controller", then restart the console and pair again.
+
+Backups are saved in %APPDATA%\SNSwap\Backups. Do not share them.

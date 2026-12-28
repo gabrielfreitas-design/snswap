@@ -1,0 +1,20 @@
+{
+  "name": "snswap",
+  "productName": "SNSwap",
+  "version": "1.0.0",
+  "description": "Choose which SNES controller your Switch shows.",
+  "author": "Gabriel Freitas",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "test": "node test.js",
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "build": "node make-ico.js && node build-consumer.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.0"
+  },
+  "license": "MIT"
+}
