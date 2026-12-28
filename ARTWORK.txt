@@ -1,0 +1,9 @@
+Artwork
+
+The controller drawings and the SNSwap app icon are Copyright (c) 2026 Gabriel Freitas.
+All rights reserved.
+
+The MIT license covers the code only. It does not cover these images. Please do not
+copy, change or reuse them without permission.
+
+The images in this repository are plain placeholders. The real artwork is not included.
