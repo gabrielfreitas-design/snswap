@@ -1,0 +1,24 @@
+SNSwap (Apple silicon Macs, macOS 12 or later)
+
+Changes which icon your Nintendo Switch shows for a Switch Online SNES controller.
+It does not repaint the controller.
+
+RISK: this writes to the controller's memory. If the write fails, the controller could stop
+working for good, and there is no known repair. Tested on one controller only.
+Unofficial, not affiliated with Nintendo.
+Open source under the MIT license (see LICENSE). The code is free to use, change and share, with no warranty.
+The controller drawings and app icon are not covered by it (see ARTWORK.txt).
+
+OPENING THE APP
+The app is not notarised by Apple, so macOS blocks it the first time.
+Double-click it, close the warning, then go to System Settings > Privacy & Security
+and click "Open Anyway". If macOS asks for Input Monitoring access, allow it and reopen the app.
+
+USING IT
+1. Charge the controller and leave it on the charger.
+2. Put the Switch to sleep.
+3. Connect the controller in System Settings > Bluetooth (hold SYNC to pair).
+4. Open the app, pick North America, Europe or Japan, and click "Write to Controller".
+5. Restart the Switch and pair the controller again.
+
+Your backups are saved on your Mac (Backups > Show Backups in Finder). Do not share them.
