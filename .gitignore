@@ -1,0 +1,13 @@
+node_modules/
+build/
+dist/
+consumer/
+dev/
+app-downloads/
+*.app
+*.zip
+*.bin
+backups/
+__pycache__/
+.venv/
+.DS_Store
