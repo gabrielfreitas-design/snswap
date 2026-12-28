@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>SNSwap</title>
+<style>
+  :root { --primary: #503191; --primary-ink: #ffffff; --secondary: #6f6bb8; --secondary-ink: #ffffff; }
+  :root { --bg: #ffffff; --ink: #1d1d1f; --muted: #6e6e73; --line: #e2e2e6; --accent: #503191; --accent-ink: #ffffff; --soft: #ecebf7; --thumb: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1e1e1e; --ink: #f5f5f7; --muted: #a1a1a8; --line: #343438; --accent: #a19fdf; --accent-ink: #17132b; --soft: #2a2836; --thumb: #46425c; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", -apple-system, sans-serif; text-align: center; user-select: none; overflow: hidden; }
+  main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 30px 32px 10px; }
+  h1 { font-size: 20px; }
+  .muted { color: var(--muted); }
+  .spacer { flex: 1; }
+  #demo-badge { margin-top: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(255, 159, 10, .22); font-size: 11px; font-weight: 600; }
+  #pad { width: 300px; height: 165px; }
+  .segmented { display: inline-flex; margin-top: 18px; padding: 3px; border-radius: 999px; background: var(--soft); }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; white-space: nowrap; }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .segmented button { height: 34px; padding: 0 22px; border-radius: 999px; }
+  .segmented button[aria-pressed="true"] { background: var(--thumb); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+  #status { height: 70px; }
+  #headline { font-weight: 600; font-size: 15px; }
+  progress { width: 300px; margin-top: 6px; accent-color: var(--accent); }
+  .caption { font-size: 12px; color: var(--muted); }
+  .bar { display: flex; gap: 12px; padding: 14px 32px; border-top: 1px solid var(--line); }
+  .bar .gap { flex: 1; }
+  .pill { height: 36px; padding: 0 20px; border-radius: 999px; background: var(--secondary); color: var(--secondary-ink); }
+  .pill.primary { background: var(--primary); color: var(--primary-ink); font-weight: 600; }
+  footer { padding: 20px 16px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+  footer a { color: var(--primary); text-decoration: none; }
+  #menu { position: fixed; left: 32px; bottom: 112px; display: flex; flex-direction: column; min-width: 220px; padding: 6px; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+  #menu button { text-align: left; padding: 7px 12px; border-radius: 8px; }
+  #menu button:hover { background: var(--soft); }
+  [hidden] { display: none !important; }
+  dialog { margin: auto; max-width: 360px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); color: var(--ink); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h2 { font-size: 16px; margin-bottom: 8px; }
+  dialog p { font-size: 13px; color: var(--muted); }
+  dialog form { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Choose a controller region</h1>
+  <p class="muted">Your Switch shows the one you pick.</p>
+  <span id="demo-badge" hidden>Demo: no controller is touched</span>
+  <div class="spacer"></div>
+  <img id="pad" src="assets/us.png" alt="North America controller">
+  <div class="segmented" role="group" aria-label="Region">
+    <button type="button" data-value="0" data-img="us" aria-pressed="true">North America</button>
+    <button type="button" data-value="2" data-img="eu" aria-pressed="false">Europe</button>
+    <button type="button" data-value="1" data-img="jp" aria-pressed="false">Japan</button>
+  </div>
+  <div class="spacer"></div>
+  <div id="status" aria-live="polite">
+    <div id="headline">Looking for your controller…</div>
+    <div id="detail" class="muted"></div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+  </div>
+  <div class="spacer"></div>
+  <p class="caption">Before writing, leave the controller on its charger and put the Switch to sleep.</p>
+</main>
+
+<div class="bar">
+  <button type="button" class="pill" id="backups" aria-haspopup="true" aria-expanded="false">Backups ▾</button>
+  <span class="gap"></span>
+  <button type="button" class="pill" id="check">Check Again</button>
+  <button type="button" class="pill primary" id="write" disabled>Write to Controller…</button>
+</div>
+
+<footer>Independent app. Not affiliated with Nintendo.&ensp;·&ensp;Made with ♡ by Gabriel Freitas</footer>
+
+<div id="menu" hidden>
+  <button type="button" id="show-backups">Show Backups in Explorer</button>
+  <button type="button" id="repair">Repair from Backup…</button>
+</div>
+
+<dialog id="confirm">
+  <h2 id="confirm-title"></h2>
+  <p>This changes the controller's memory. If the write fails, the controller could stop working for good, and there is no known repair. It has been tested on one controller only, and not yet from Windows.</p>
+  <form method="dialog">
+    <button class="pill" value="cancel" autofocus>Cancel</button>
+    <button class="pill primary" value="write">Accept Risk and Write</button>
+  </form>
+</dialog>
+
+<script src="core.js"></script>
+<script src="demo.js"></script>
+<script src="hid.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
